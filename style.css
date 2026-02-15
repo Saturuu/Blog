@@ -1,0 +1,217 @@
+* {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+
+body {
+    width: 960px;
+    margin-inline: auto;
+    background-color: gray;
+
+    display: grid;
+    grid-template-areas:
+    "header header"
+    "section section"
+    "aside main"
+    "footer footer";
+
+    grid-template-columns: 300px auto;
+    grid-template-rows: auto;
+}
+
+.navtext {
+    display: flex;
+}
+.navbutton {
+    margin-block: 15px;
+    height: auto;
+
+    aspect-ratio: 1/1;
+    background-color: blue;
+
+    display: none;
+}
+
+.Box {
+    padding: 10px;
+    margin-block: 20px;
+    border: solid 1px black;
+    border-radius: 4px;
+
+    background-color: aliceblue;
+    box-shadow: inset  0 0 2px #000000, 0 0 8px #00000077;
+
+    text-align: center;
+}
+
+
+
+header {
+    grid-area: header;
+}
+
+section {
+    display: none;
+
+    grid-area: section;
+}
+
+aside {
+    padding: 20px;
+    grid-area: aside;
+}
+
+main {
+    width: auto;
+    height: fit-content;
+
+    background-color: aliceblue;
+    padding: 20px;
+
+    display: flex;
+    flex-direction: column;
+
+    container-type: normal inline-size;
+    grid-area: main;
+}
+
+footer {
+    grid-area: footer;
+}
+
+
+
+@media screen and (width < 900px) {
+    body {
+        grid-template-columns: 0 auto;
+    }
+    aside {
+        display: none;
+    }
+    .navtext {
+        display: none;
+    }
+    .navbutton {
+        display: block;
+    }
+    section {
+        display: block;
+    }
+}
+
+@media screen and (width <= 980px) {
+    body {
+        width: 100%;
+        background-color: #000000;
+    }
+}
+
+@media screen and (min-width > 980px) and (max-width <= 2200px) {
+    body {
+        width: 960px;
+        background-color: gray;
+    }
+}
+
+@media screen and (width > 2200px) {
+    body {
+        width: 1200px;
+        background-color: darkgray;
+    }
+}
+
+
+
+
+
+
+.articleGrid {
+    width: auto;
+    min-height: 200px;
+    border: #000000 solid 1px;
+
+    display: grid;
+
+    grid-template-areas:
+    "Thumbnail Title"
+    "Thumbnail Info"
+    "Thumbnail Tags";
+    grid-template-columns: 2fr 3fr;
+    grid-template-rows: auto auto 1fr;
+}
+
+
+.articleThumbnail {
+    width: 100%;
+    height: 100%;
+
+    aspect-ratio: 16/9;
+
+    image-rendering: auto;
+    object-fit: cover;
+
+    grid-area: Thumbnail;
+}
+
+
+.articleTitle {
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+
+    margin: 20px;
+    margin-bottom: 10px;
+    MIN-height: fit-content;
+
+    grid-area: Title;
+}
+
+
+.articleInfoContainer {
+    max-height: 27px;
+    display: flex;
+    margin-inline: 20px;
+    margin-block: 10px;
+    justify-content: space-between;
+
+    grid-area: Info;
+}
+
+
+.articleTagsContainer {
+    display: flex;
+    margin-top: auto;
+    margin-bottom: 20px;
+    padding-inline: 20px;
+
+    gap: 4px;
+    
+    grid-area: Tags;
+}
+
+.articleTag {
+    background-color: rgba(137, 43, 226, 0.25);
+
+    border-radius: 4px;
+    border: 1px solid blueviolet;
+    padding: 6px;
+}
+
+
+
+
+@media screen and (max-width: 540px) {
+            .articleGrid {
+                grid-template-areas:
+                "Thumbnail"
+                "Title"
+                "Info"
+                "Tags";
+                grid-template-columns: auto;
+                grid-template-rows: auto;
+
+                max-height: fit-content;
+            }
+}
