@@ -25,7 +25,7 @@ body {
     display: flex;
 }
 .navbutton {
-    margin-block: 15px;
+    margin-block: 10px;
     height: auto;
 
     aspect-ratio: 1/1;
@@ -36,7 +36,6 @@ body {
 
 .Box {
     padding: 10px;
-    margin-block: 20px;
     border: solid 1px black;
     border-radius: 4px;
 
@@ -49,6 +48,12 @@ body {
 
 
 header {
+    width: auto; 
+    height: 70px;
+    padding-inline: 20px;
+    
+    background-color: blueviolet;
+    display: flex;
     grid-area: header;
 }
 
@@ -59,7 +64,8 @@ section {
 }
 
 aside {
-    padding: 20px;
+    padding-inline: 20px;
+    padding-block: 40px;
     grid-area: aside;
 }
 
@@ -68,7 +74,8 @@ main {
     height: fit-content;
 
     background-color: aliceblue;
-    padding: 20px;
+    padding-inline: 20px;
+    padding-block: 40px;
 
     display: flex;
     flex-direction: column;
@@ -130,6 +137,7 @@ footer {
 .articleGrid {
     width: auto;
     min-height: 200px;
+    padding: 10px;
     border: #000000 solid 1px;
 
     display: grid;
@@ -202,7 +210,7 @@ footer {
 
 
 
-@media screen and (max-width: 540px) {
+@media screen and (max-width: 560px) {
             .articleGrid {
                 grid-template-areas:
                 "Thumbnail"
